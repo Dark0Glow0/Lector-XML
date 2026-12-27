@@ -1,5 +1,4 @@
 const input = document.getElementById("archivo");
-const salida = document.getElementById("salida");
 
 function leerDato(xml, etiqueta) {
     const elemento = xml.querySelector(etiqueta);
@@ -23,6 +22,28 @@ function leerProducto(xml, etiqueta){
         detalle += nombre + " | " + cantidad + " | " + monto + "\n";
     }
     return detalle;
+}
+
+function agregarCelda(fila, texto){
+    const celda = document.createElement("td");
+    celda.textContent = texto;
+    fila.appendChild(celda);
+}
+
+function ponerProductos(xml){
+    const tabla = document.getElementById("productos");
+    tabla.textContent = "";
+
+    for(const producto of xml.querySelectorAll("Detalle")){
+        const fila = document.createElement("tr");
+
+        agregarCelda(fila, leerDato(producto, "NmbItem"));
+        agregarCelda(fila, leerDato(producto, "QtyItem"));
+        agregarCelda(fila, leerDato(producto, "PrcItem")); 
+        agregarCelda(fila, leerDato(producto, "MontoItem"));
+
+        tabla.appendChild(fila);
+    }
 }
 
 input.addEventListener("change", () => {
@@ -52,7 +73,7 @@ input.addEventListener("change", () => {
         ponerDato("iva", iva);
         ponerDato("total", total);
 
-        salida.textContent = detalle;
+        ponerProductos(xml);
     };
 
     lector.readAsText(archivo, "ISO-8859-1");
