@@ -4,31 +4,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lector XML</title>
+    <title>Oh My Pizza - Lector XML</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <input type="file" id="archivo" accept=".xml">
+    <header>
+        <img src="imagenes/logo_oh_my_pizza.png" alt="Oh My Pizza">
+        <input type="file" id="archivo" accept=".xml">
+        <button id="imprimir" disabled>Guardar PDF</button>
+    </header>
     <section id="factura">
         <h1 id="emisor"></h1>
         <p>Factura N° <span id="folio"></span></p>
         <p>Cliente: <span id="cliente"></span></p>
+        <p>Emisión: <span id="emision"></span></p>
         <p>Vence: <span id="vencimiento"></span></p>
         <table>
             <thead>
                 <tr>
                     <th>Producto</th>
-                    <th>Cantidad</th>
                     <th>Precio</th>
+                    <th>Cantidad</th>
                     <th>Total</th>
                 </tr>
             </thead>
             <tbody id="productos"></tbody>
         </table>
-        <p>Neto: <span id="neto"></span></p>
-        <p>IVA: <span id="iva"></span></p>
-        <p>Total: <span id="total"></span></p>
+        <div class="totales">
+            <p>Neto: <span id="neto"></span></p>
+            <p>IVA: <span id="iva"></span></p>
+            <p>Total: <span id="total"></span></p>
+        </div>
     </section>
     <script src="app.js"></script>
 </body>

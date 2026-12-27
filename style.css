@@ -1,0 +1,50 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #eeeeee;
+}
+
+#factura {
+    background: white;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 40px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #cccccc;
+    text-align: left;
+}
+
+th:nth-child(2), td:nth-child(2) {
+    text-align: right;
+}
+
+th:nth-child(3), td:nth-child(3) {
+    text-align: right;
+}
+
+th:nth-child(4), td:nth-child(4) {
+    text-align: right;
+}
+
+.totales {
+    text-align: right;
+    padding-right: 10px;
+}
+
+@media print {
+    #archivo, #imprimir {
+        display: none;
+    }
+
+    #factura {
+        margin: 0;
+        padding: 0;
+    }
+}

@@ -1,4 +1,5 @@
 const input = document.getElementById("archivo");
+const boton = document.getElementById("imprimir");
 
 function leerDato(xml, etiqueta) {
     const elemento = xml.querySelector(etiqueta);
@@ -8,6 +9,11 @@ function leerDato(xml, etiqueta) {
 function ponerDato(id, texto){
     const elemento = document.getElementById(id);
     elemento.textContent = texto;
+}
+
+function formatearFecha(texto){
+    const partes = texto.split("-");
+    return partes[2]+ "-"+ partes[1]+ "-"+ partes[0];
 }
 
 function leerProducto(xml, etiqueta){
@@ -38,12 +44,17 @@ function ponerProductos(xml){
         const fila = document.createElement("tr");
 
         agregarCelda(fila, leerDato(producto, "NmbItem"));
+        agregarCelda(fila, formatearMonto(leerDato(producto, "PrcItem"))); 
         agregarCelda(fila, leerDato(producto, "QtyItem"));
-        agregarCelda(fila, leerDato(producto, "PrcItem")); 
-        agregarCelda(fila, leerDato(producto, "MontoItem"));
+        agregarCelda(fila, formatearMonto(leerDato(producto, "MontoItem")));
 
         tabla.appendChild(fila);
     }
+}
+
+function formatearMonto(texto){
+    const numero = Number(texto);
+    return "$" + numero.toLocaleString("es-CL");
 }
 
 input.addEventListener("change", () => {
@@ -58,23 +69,29 @@ input.addEventListener("change", () => {
         const folio = leerDato(xml, "Folio");
         const emisor = leerDato(xml, "RznSoc");
         const cliente = leerDato(xml, "RznSocRecep");
+        const emision = leerDato(xml, "FchEmis");
         const vencimiento = leerDato(xml, "FchVenc");
         const neto = leerDato(xml, "MntNeto");
         const iva = leerDato(xml, "IVA");
         const total = leerDato(xml, "MntTotal");
 
-        const detalle = leerProducto(xml, "Detalle");
-
         ponerDato("folio", folio);
         ponerDato("emisor", emisor);
         ponerDato("cliente", cliente);
-        ponerDato("vencimiento", vencimiento);
-        ponerDato("neto",neto);
-        ponerDato("iva", iva);
-        ponerDato("total", total);
+        ponerDato("emision",formatearFecha(emision));
+        ponerDato("vencimiento", formatearFecha(vencimiento));
+        ponerDato("neto",formatearMonto(neto));
+        ponerDato("iva", formatearMonto(iva));
+        ponerDato("total", formatearMonto(total));
 
         ponerProductos(xml);
+        boton.disabled = false;
     };
 
     lector.readAsText(archivo, "ISO-8859-1");
+});
+
+
+boton.addEventListener("click", () =>{
+    window.print();
 });
