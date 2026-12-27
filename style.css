@@ -1,6 +1,61 @@
 body {
     font-family: Arial, sans-serif;
     background: #eeeeee;
+    margin: 0;
+}
+
+header {
+    background: #020b0a;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header img {
+    display: block;
+    width: 260px;
+    margin: 0 auto 20px;
+}
+
+.boton {
+    background: #ff98e1;       
+    color: black;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-weight: bold;
+    display: inline-block;
+    font-size: 16px;
+    font-family: inherit;  
+    cursor: pointer;
+}
+
+.cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.recuadro {
+    border: 2px solid black;          
+    padding: 10px 20px;
+    text-align: center;      
+    white-space: nowrap;
+}
+
+.aviso {
+    font-size: 13px;
+    color: #555555;
+    margin-top: 40px;
+}
+
+#archivo {
+    display: none;
+}
+
+#imprimir:disabled {
+    opacity: 0.4;
 }
 
 #factura {
@@ -38,8 +93,19 @@ th:nth-child(4), td:nth-child(4) {
     padding-right: 10px;
 }
 
+.acciones {
+    max-width: 880px;
+    margin: 0 auto 40px;
+    text-align: right;
+}
+
+.total-final {
+    font-size: 20px;
+    font-weight: bold;
+}
+
 @media print {
-    #archivo, #imprimir {
+    header, .acciones {
         display: none;
     }
 

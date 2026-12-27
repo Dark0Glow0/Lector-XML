@@ -11,32 +11,54 @@
 <body>
     <header>
         <img src="imagenes/logo_oh_my_pizza.png" alt="Oh My Pizza">
+        <label for="archivo" class="boton">Elegir Factura</label>
         <input type="file" id="archivo" accept=".xml">
-        <button id="imprimir" disabled>Guardar PDF</button>
     </header>
-    <section id="factura">
-        <h1 id="emisor"></h1>
-        <p>Factura N° <span id="folio"></span></p>
-        <p>Cliente: <span id="cliente"></span></p>
-        <p>Emisión: <span id="emision"></span></p>
-        <p>Vence: <span id="vencimiento"></span></p>
-        <table>
-            <thead>
-                <tr>
-                    <th>Producto</th>
-                    <th>Precio</th>
-                    <th>Cantidad</th>
-                    <th>Total</th>
-                </tr>
-            </thead>
-            <tbody id="productos"></tbody>
-        </table>
-        <div class="totales">
-            <p>Neto: <span id="neto"></span></p>
-            <p>IVA: <span id="iva"></span></p>
-            <p>Total: <span id="total"></span></p>
+    <div id="resultado" hidden>
+        <section id="factura">
+            <div class="cabecera">
+                <div>
+                    <h1 id="emisor"></h1>
+                    <p id="giro"></p>
+                    <p id="direccion"></p>
+                </div>
+
+                <div class="recuadro">
+                    <p><strong>FACTURA ELECTRÓNICA</strong></p>
+                    <p>N° <span id="folio"></span></p>
+                    <p>RUT: <span id="rut"></span></p>
+                </div>
+            </div>
+
+            <p><strong>Cliente:</strong> <span id="cliente"></span></p>
+            <p><strong>RUT:</strong> <span id="rutCliente"></span></p>
+            <p><strong>Giro:</strong> <span id="giroRecep"></span></p>
+            <p><strong>Dirección:</strong> <span id="direccionCliente"></span></p>
+            <p><strong>Emisión:</strong> <span id="emision"></span></p>
+            <p><strong>Forma de pago:</strong> <span id="formaDePago"></span></p>
+            <p><strong>Vence:</strong> <span id="vencimiento"></span></p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="productos"></tbody>
+            </table>
+            <div class="totales">
+                <p>Neto: <span id="neto"></span></p>
+                <p>IVA: <span id="iva"></span></p>
+                <p class="total-final">Total: <span id="total"></span></p>
+            </div>
+            <p class="aviso">Copia de lectura generada desde el XML. No es la representación impresa oficial ni incluye el timbre electrónico.</p>
+        </section>
+        <div class="acciones">
+            <button id="imprimir" class="boton">Guardar PDF</button>
         </div>
-    </section>
+    </div>
     <script src="app.js"></script>
 </body>
 

@@ -1,3 +1,4 @@
+const resultado = document.getElementById("resultado");
 const input = document.getElementById("archivo");
 const boton = document.getElementById("imprimir");
 
@@ -14,20 +15,6 @@ function ponerDato(id, texto){
 function formatearFecha(texto){
     const partes = texto.split("-");
     return partes[2]+ "-"+ partes[1]+ "-"+ partes[0];
-}
-
-function leerProducto(xml, etiqueta){
-    const productos = xml.querySelectorAll(etiqueta);
-    let detalle = "";
-
-    for(const producto of productos){
-        const nombre = leerDato(producto, "NmbItem");
-        const cantidad = leerDato(producto, "QtyItem");
-        const monto = leerDato (producto, "MontoItem");
-
-        detalle += nombre + " | " + cantidad + " | " + monto + "\n";
-    }
-    return detalle;
 }
 
 function agregarCelda(fila, texto){
@@ -66,26 +53,47 @@ input.addEventListener("change", () => {
 
         const xml = parser.parseFromString(lector.result, "text/xml");
 
-        const folio = leerDato(xml, "Folio");
         const emisor = leerDato(xml, "RznSoc");
+        const giro = leerDato(xml, "GiroEmis");
+        const direccion = leerDato(xml, "DirOrigen");
+
+        const folio = leerDato(xml, "Folio");
+        const rutEmisor = leerDato(xml, "RUTEmisor");
+
         const cliente = leerDato(xml, "RznSocRecep");
+        const rutCliente = leerDato(xml, "RUTRecep");
+        const giroRecep = leerDato(xml, "GiroRecep");
+        const direccionRecep = leerDato(xml, "DirRecep");
+        const direccionComunaRecep = leerDato(xml, "CmnaRecep");
         const emision = leerDato(xml, "FchEmis");
+        const formaDePago = leerDato(xml, "TermPagoGlosa");
         const vencimiento = leerDato(xml, "FchVenc");
+
         const neto = leerDato(xml, "MntNeto");
         const iva = leerDato(xml, "IVA");
         const total = leerDato(xml, "MntTotal");
 
-        ponerDato("folio", folio);
         ponerDato("emisor", emisor);
-        ponerDato("cliente", cliente);
+        ponerDato("giro", giro);
+        ponerDato("direccion", direccion.replace("CONT:", ""));
+
+        ponerDato("folio", folio);
+        ponerDato("rut", rutEmisor);
+
+        ponerDato("cliente", cliente.replace("- PEÑALOLEN -", ""));
+        ponerDato("rutCliente", rutCliente);
+        ponerDato("giroRecep", giroRecep);
+        ponerDato("direccionCliente", direccionRecep + ", "+ direccionComunaRecep);
         ponerDato("emision",formatearFecha(emision));
+        ponerDato("formaDePago", formaDePago);
         ponerDato("vencimiento", formatearFecha(vencimiento));
+
         ponerDato("neto",formatearMonto(neto));
         ponerDato("iva", formatearMonto(iva));
         ponerDato("total", formatearMonto(total));
 
         ponerProductos(xml);
-        boton.disabled = false;
+        resultado.hidden = false;
     };
 
     lector.readAsText(archivo, "ISO-8859-1");
