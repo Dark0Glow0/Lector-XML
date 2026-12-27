@@ -4,6 +4,10 @@ const boton = document.getElementById("imprimir");
 
 function leerDato(xml, etiqueta) {
     const elemento = xml.querySelector(etiqueta);
+
+    if (elemento === null){
+        return "";
+    }
     return elemento.textContent;
 }
 
@@ -14,7 +18,20 @@ function ponerDato(id, texto){
 
 function formatearFecha(texto){
     const partes = texto.split("-");
+
+    if (texto === ""){
+        return "-";
+    }
     return partes[2]+ "-"+ partes[1]+ "-"+ partes[0];
+}
+
+function formatearCantidad(cantidad, unidad) {
+    if (cantidad === "") {
+        return "-";
+    }
+
+    const numero = Number(cantidad);
+    return numero.toLocaleString("es-CL") + " " + unidad;
 }
 
 function agregarCelda(fila, texto){
@@ -32,7 +49,7 @@ function ponerProductos(xml){
 
         agregarCelda(fila, leerDato(producto, "NmbItem"));
         agregarCelda(fila, formatearMonto(leerDato(producto, "PrcItem"))); 
-        agregarCelda(fila, leerDato(producto, "QtyItem"));
+        agregarCelda(fila, formatearCantidad(leerDato(producto, "QtyItem"), leerDato(producto,"UnmdItem")));
         agregarCelda(fila, formatearMonto(leerDato(producto, "MontoItem")));
 
         tabla.appendChild(fila);
@@ -41,6 +58,10 @@ function ponerProductos(xml){
 
 function formatearMonto(texto){
     const numero = Number(texto);
+
+    if (texto === ""){
+        return "-";
+    }
     return "$" + numero.toLocaleString("es-CL");
 }
 
