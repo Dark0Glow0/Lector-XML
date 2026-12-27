@@ -6,6 +6,11 @@ function leerDato(xml, etiqueta) {
     return elemento.textContent;
 }
 
+function ponerDato(id, texto){
+    const elemento = document.getElementById(id);
+    elemento.textContent = texto;
+}
+
 function leerProducto(xml, etiqueta){
     const productos = xml.querySelectorAll(etiqueta);
     let detalle = "";
@@ -39,7 +44,15 @@ input.addEventListener("change", () => {
 
         const detalle = leerProducto(xml, "Detalle");
 
-        salida.textContent = "Folio: " + folio + "\n" + "Emisor: " + emisor + "\n" + "Cliente: " + cliente + "\n" + "Vencimiento: "+ vencimiento + "\n" + "Total: " + "\n" + " Neto: "+ neto + "\n" + " IVA: " + iva + "\n" + " Total Completo: " + total + "\n" + detalle;
+        ponerDato("folio", folio);
+        ponerDato("emisor", emisor);
+        ponerDato("cliente", cliente);
+        ponerDato("vencimiento", vencimiento);
+        ponerDato("neto",neto);
+        ponerDato("iva", iva);
+        ponerDato("total", total);
+
+        salida.textContent = detalle;
     };
 
     lector.readAsText(archivo, "ISO-8859-1");
